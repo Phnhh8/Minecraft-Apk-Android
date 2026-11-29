@@ -1,0 +1,25 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Multi-File Script Addon",
+    "description": "Script chia nhieu file chuan GitHub",
+    "uuid": "<UUID-1>",
+    "version":,
+    "min_engine_version":
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "<UUID-2>",
+      "version":,
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "1.11.0"
+    }
+  ]
+}
