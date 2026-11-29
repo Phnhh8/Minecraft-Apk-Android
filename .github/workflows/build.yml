@@ -1,4 +1,4 @@
-name: Build Minecraft Addon
+name: Build Android APK
 
 on: [push]
 
@@ -6,11 +6,23 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Pack to mcpack
-        run: zip -r MyScriptAddon.mcpack manifest.json scripts/
-      - name: Upload Addon
+      - name: Tải mã nguồn về máy chủ
+        uses: actions/checkout@v4
+
+      - name: Cài đặt môi trường Java JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Cấp quyền chạy cho Gradle
+        run: chmod +x gradlew
+
+      - name: Biên dịch ra file APK (Debug)
+        run: ./gradlew assembleDebug
+
+      - name: Xuất file APK để tải về
         uses: actions/upload-artifact@v4
         with:
-          name: MyScriptAddon
-          path: MyScriptAddon.mcpack
+          name: Minecraft-Clone-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
